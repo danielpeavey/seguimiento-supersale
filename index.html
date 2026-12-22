@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  :root{--bg:#f4f2f8;--card:#fff;--ink:#1d1a24;--mut:#6d6878;--line:#e6e2ee;--mor:#6b2bd9;--mag:#d6249f;--ok:#14a44d;--wa:#25d366;--bad:#e5484d;--warn:#f5a524}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#1d1a24,#3a1670);color:#fff;padding:14px 16px 10px;padding-top:max(14px,env(safe-area-inset-top))}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .hola{font-size:13px;opacity:.75}
+  h1{font-size:20px;margin:2px 0 0}
+  .ref{border:0;background:rgba(255,255,255,.15);color:#fff;width:44px;height:44px;border-radius:12px;font-size:20px}
+  .ref.gira{animation:g 1s linear infinite}@keyframes g{to{transform:rotate(360deg)}}
+  .stats{display:flex;gap:8px;margin-top:12px}
+  .st{flex:1;background:rgba(255,255,255,.1);border-radius:12px;padding:8px;text-align:center}
+  .st b{display:block;font-size:20px}.st span{font-size:11px;opacity:.8}
+  .tabs{display:flex;gap:6px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+  .tab{flex:none;border:0;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;background:rgba(255,255,255,.12);color:#fff}
+  .tab.on{background:#fff;color:var(--mor)}
+  .barra{padding:10px 12px 0;display:flex;gap:8px}
+  .barra input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;background:#fff}
+  .barra select{border:1px solid var(--line);border-radius:12px;padding:0 10px;font-size:15px;background:#fff}
+  main{padding:10px 12px 90px}
+  .vacio{text-align:center;color:var(--mut);padding:48px 20px}
+  .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05);border-left:5px solid var(--line)}
+  .card.ss{border-left-color:var(--mor)}.card.ch{border-left-color:#e07a1f}
+  .fila1{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .nom{font-size:18px;font-weight:700}
+  .tienda{font-size:12px;color:var(--mut);margin-top:2px}
+  .dias{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:#eef9f1;color:#137a3a}
+  .dias.d2{background:#fff6e0;color:#9a6200}.dias.d3{background:#ffe9e9;color:#b42318}
+  .prod{margin-top:10px;font-size:15px}
+  .det{display:flex;justify-content:space-between;margin-top:6px;color:var(--mut);font-size:14px;gap:8px}
+  .monto{font-weight:800;color:var(--ink);font-size:17px}
+  .est{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;border-radius:8px;padding:5px 9px;background:#f1eef7}
+  .nota{margin-top:8px;font-size:13px;color:var(--mut);background:#faf9fc;border-radius:10px;padding:8px 10px;max-height:4.2em;overflow:hidden}
+  .btns{display:grid;grid-template-columns:1fr 1fr 56px;gap:8px;margin-top:12px}
+  .b{border:0;border-radius:12px;min-height:50px;font-size:15px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+  .b.wa{background:var(--wa)}.b.ok{background:var(--ok)}.b.mas{background:#ece8f3;color:var(--ink);font-size:22px}
+  .b:active{transform:scale(.97)}
+  .velo{position:fixed;inset:0;background:rgba(20,16,30,.45);z-index:20;display:none}
+  .hoja{position:fixed;left:0;right:0;bottom:0;z-index:21;background:#fff;border-radius:20px 20px 0 0;padding:16px 16px max(16px,env(safe-area-inset-bottom));max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .22s}
+  .abierta .velo{display:block}.abierta .hoja{transform:none}
+  .hoja h3{margin:0 0 2px;font-size:18px}.hoja .sub{color:var(--mut);font-size:13px;margin-bottom:12px}
+  .lbl{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
+  .ops{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .op{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 10px;font-size:14px;text-align:left;font-weight:600;color:var(--ink)}
+  .op.on{border-color:var(--mor);background:#f3ecff}
+  textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:16px inherit;min-height:84px;resize:vertical}
+  .guardar{width:100%;margin-top:14px;background:var(--mor)}
+  .cerrar{width:100%;margin-top:8px;background:#ece8f3;color:var(--ink)}
+  .wa2{display:flex;gap:8px;margin-top:4px}.wa2 a{flex:1}
+  .hist{font-size:13px;color:var(--mut);background:#faf9fc;border-radius:10px;padding:10px;white-space:pre-wrap}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1a24;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:40;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+  .toast.si{opacity:1}
+  .conf{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(20,16,30,.5);padding:20px}
+  .conf.si{display:flex}
+  .conf div.box{background:#fff;border-radius:18px;padding:20px;width:100%;max-width:380px;text-align:center}
+  .conf p{margin:6px 0 16px;color:var(--mut)}
+  .conf .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .cargando{opacity:.5;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div><div class="hola">Hola, <span id="quien"></span> 👋</div><h1>Confirmar pedidos</h1></div>
+    <button class="ref" id="ref" onclick="cargar(true)" aria-label="Actualizar">⟳</button>
+  </div>
+  <div class="stats">
+    <div class="st"><b id="sPend">–</b><span>Por confirmar</span></div>
+    <div class="st"><b id="sHoy">–</b><span>Confirmados hoy</span></div>
+    <div class="st"><b id="sPct">–</b><span>% confirmación</span></div>
+  </div>
+  <div class="tabs" id="tabs"></div>
+</header>
+<div class="barra">
+  <input id="q" type="search" placeholder="🔍 Buscar nombre, pedido o teléfono" oninput="pintar()">
+  <select id="tienda" onchange="pintar()">
+    <option value="">Todas</option><option value="Super">SuperSale</option><option value="Casa">CasaHome</option>
+  </select>
+</div>
+<main id="lista"><div class="vacio">Cargando pedidos…</div></main>
+
+<div id="panel">
+  <div class="velo" onclick="cerrar()"></div>
+  <div class="hoja" id="hoja"></div>
+</div>
+<div class="conf" id="conf"><div class="box"><h3 id="cT"></h3><p id="cP"></p><div class="row"><button class="b mas" style="font-size:15px" onclick="cfResp(false)">No</button><button class="b ok" onclick="cfResp(true)">Sí, confirmar</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- Conexión sin cookies de Google: JSONP a la API de Apps Script ----
+const API = "https://script.google.com/macros/s/AKfycbxEcPx4-lCG4OKhpyBQYSyYSvW3HYIzYNBU46NFDfT1WDUcCxDmRY2YgvqhJBQnALRxJA/exec";
+function llamar(nombre, args, ok, bad) {
+  const q = new URLSearchParams({ app: "segapi" });
+  if (nombre === "segDatos") { q.set("a", "datos"); q.set("k", args[0]); }
+  if (nombre === "segGuardar") {
+    q.set("a", "guardar"); q.set("k", args[0]); q.set("f", args[1]);
+    q.set("pedido", args[2]); q.set("cliente", args[3]); q.set("c", JSON.stringify(args[4]));
+  }
+  if (nombre === "segBloqueo") { q.set("a", "bloqueo"); q.set("k", args[0]); q.set("i", args[1]); q.set("t", args[2]); }
+  const cb = "cb" + Math.random().toString(36).slice(2);
+  const s = document.createElement("script");
+  window[cb] = r => { delete window[cb]; s.remove(); if (r && r.ok) ok(r.data); else bad({ message: (r && r.error) || "Error" }); };
+  q.set("cb", cb);
+  s.src = API + "?" + q.toString();
+  s.onerror = () => { delete window[cb]; s.remove(); bad({ message: "Sin conexión. Revisa tu internet." }); };
+  document.body.appendChild(s);
+}
+function nuevoRun() {
+  let ok = () => {}, bad = () => {};
+  const api = {
+    withSuccessHandler(f) { ok = f; return api; },
+    withFailureHandler(f) { bad = f; return api; }
+  };
+  ["segDatos", "segGuardar", "segBloqueo"].forEach(n => { api[n] = (...a) => llamar(n, a, ok, bad); });
+  return api;
+}
+window.google = { script: {} };
+Object.defineProperty(window.google.script, "run", { get: nuevoRun });
+</script>
+<script>
+const K = new URLSearchParams(location.search).get("k") || "";
+
+const ESTATUS = ["🕐 Pendiente de contactar","💬 Ya le escribí - esperando respuesta","📵 No contesta","🚫 Sin WhatsApp","✅ Confirmado","🚚 Enviado","❌ Cancelado por cliente","✖️ Cancelado por mí","⛔ Bloqueado por lista negra","🦹 Ladrón"];
+let DATA = [], TAB = 'pend', ABIERTO = null, SEL = {};
+const PEND = s => !s || /Pendiente|Ya le escrib|No contesta|Sin WhatsApp/.test(s);
+const CONF = s => /Confirmado|Enviado/.test(s);
+const CANC = s => /Cancelado|lista negra|Ladr/i.test(s);
+const TABS = [['pend','⏳ Por confirmar'],['conf','✅ Confirmados'],['canc','✖️ Cancelados'],['todos','📋 Todos']];
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tel10(t){const d=String(t||'').replace(/\D/g,'');return d.length>=10?d.slice(-10):''}
+function fechaD(s){const m=String(s||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);return m?new Date(+m[3],m[2]-1,+m[1]):null}
+function dias(p){const d=fechaD(p.fecha);if(!d)return null;const h=new Date();h.setHours(0,0,0,0);return Math.round((h-d)/864e5)}
+function mx(v){const n=parseFloat(String(v).replace(/[^0-9.]/g,''));return isNaN(n)?esc(v):'$'+n.toLocaleString('es-MX',{minimumFractionDigits:0,maximumFractionDigits:2})}
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('si');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('si'),2600)}
+
+// Mismo mensaje que la columna H del Excel
+function mensaje(p){
+  const tienda=/Casa/.test(p.tienda)?' Te escribimos de *CasaHome* 🏠':/Super/.test(p.tienda)?' Te escribimos de *SuperSale* 🛍️':' Te escribimos';
+  return 'Hola '+p.cliente+'! 👋'+tienda+' para CONFIRMAR tu pedido:\n\n📦 Producto: '+p.producto+'\n'+
+    (p.pedido?'🔢 Pedido: #'+p.pedido+'\n':'')+'💵 Total a pagar: $'+p.monto+'\n'+(p.ciudad?'📍 Envío a: '+p.ciudad+'\n':'')+
+    '\n💳 Tu pago es AL RECIBIR mediante depósito o transferencia bancaria. El repartidor NO recibe ningún pago y no aceptamos efectivo.'+
+    '\n\n✅ Para confirmar tu pedido respóndenos con:\n*SÍ CONFIRMO* + tu *NOMBRE COMPLETO*';
+}
+function waUrl(p,conTexto,cual){const t=tel10(cual==2?p.tel2:p.tel);if(!t)return '';return 'https://wa.me/52'+t+(conTexto?'?text='+encodeURIComponent(mensaje(p)):'')}
+
+function cargar(manual){
+  const r=document.getElementById('ref');r.classList.add('gira');
+  google.script.run.withSuccessHandler(d=>{r.classList.remove('gira');DATA=d.pedidos;document.getElementById("quien").textContent=d.quien||"";pintar();if(manual)toast('Actualizado ✔')})
+    .withFailureHandler(e=>{r.classList.remove('gira');toast('⚠️ '+e.message)}).segDatos(K);
+}
+
+function pintar(){
+  document.getElementById('tabs').innerHTML=TABS.map(([id,t])=>{
+    const n=DATA.filter(p=>id=='todos'||(id=='pend'&&PEND(p.estatus))||(id=='conf'&&CONF(p.estatus))||(id=='canc'&&CANC(p.estatus))).length;
+    return '<button class="tab'+(TAB==id?' on':'')+'" onclick="TAB=\''+id+'\';pintar();scrollTo(0,0)">'+t+' · '+n+'</button>'}).join('');
+  const hoy=new Date().toLocaleDateString('es-MX',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const pend=DATA.filter(p=>PEND(p.estatus)).length, conf=DATA.filter(p=>CONF(p.estatus)).length;
+  document.getElementById('sPend').textContent=pend;
+  document.getElementById('sHoy').textContent=DATA.filter(p=>CONF(p.estatus)&&String(p.ultima).indexOf(hoy)===0).length;
+  document.getElementById('sPct').textContent=DATA.length?Math.round(conf*100/DATA.length)+'%':'–';
+  const q=document.getElementById('q').value.trim().toLowerCase(), ti=document.getElementById('tienda').value;
+  let L=DATA.filter(p=>(TAB=='todos'||(TAB=='pend'&&PEND(p.estatus))||(TAB=='conf'&&CONF(p.estatus))||(TAB=='canc'&&CANC(p.estatus)))
+    &&(!ti||p.tienda.indexOf(ti)>=0)&&(!q||(p.cliente+' '+p.pedido+' '+p.tel+' '+p.tel2+' '+p.producto).toLowerCase().indexOf(q)>=0));
+  // Por confirmar: los más viejos primero (urgentes). Lo demás: lo más nuevo primero.
+  L.sort((a,b)=>TAB=='pend'?a.fila-b.fila:b.fila-a.fila);
+  document.getElementById('lista').innerHTML=L.length?L.map(tarjeta).join(''):'<div class="vacio">'+(TAB=='pend'?'🎉 No hay pedidos pendientes':'No hay pedidos aquí')+'</div>';
+}
+
+function tarjeta(p){
+  const d=dias(p), cls=d==null?'':d>=3?' d3':d>=2?' d2':'';
+  const dTxt=d==null?'':d<=0?'Hoy':d==1?'Ayer':'Hace '+d+' días';
+  const ss=/Super/.test(p.tienda)?' ss':/Casa/.test(p.tienda)?' ch':'';
+  const wa=waUrl(p,true);
+  const ultNota=p.notas?p.notas.split(' | ').pop():'';
+  return '<div class="card'+ss+'" id="c'+p.fila+'">'+
+    '<div class="fila1"><div><div class="nom">'+esc(p.cliente)+'</div><div class="tienda">'+esc(p.tienda)+(p.pedido?' · #'+esc(p.pedido):'')+'</div></div>'+(dTxt?'<span class="dias'+cls+'">'+dTxt+'</span>':'')+'</div>'+
+    '<div class="prod">📦 '+esc(p.producto)+'</div>'+
+    '<div class="det"><span>📍 '+esc(p.ciudad||'—')+'</span><span class="monto">'+mx(p.monto)+'</span></div>'+
+    '<span class="est">'+esc(p.estatus||'🕐 Sin contactar')+(p.atendio?' · '+esc(p.atendio.trim()):'')+'</span>'+
+    (ultNota?'<div class="nota">📝 '+esc(ultNota)+'</div>':'')+
+    '<div class="btns">'+
+      (wa?'<a class="b wa" href="'+wa+'" target="_blank" onclick="alEscribir('+p.fila+')">💬 WhatsApp</a>':'<button class="b wa" style="opacity:.4" onclick="toast(\'Sin teléfono válido\')">💬 Sin número</button>')+
+      (CONF(p.estatus)?'<button class="b ok" style="opacity:.55" onclick="abrir('+p.fila+')">✅ Listo</button>':'<button class="b ok" onclick="confirmar('+p.fila+')">✅ Confirmar</button>')+
+      '<button class="b mas" onclick="abrir('+p.fila+')" aria-label="Más opciones">⋯</button>'+
+    '</div></div>';
+}
+const porFila=f=>DATA.find(p=>p.fila==f);
+
+// Al tocar WhatsApp, si estaba sin contactar se marca "Ya le escribí" solo.
+function alEscribir(f){
+  const p=porFila(f);
+  if(p&&(!p.estatus||/Pendiente/.test(p.estatus))) setTimeout(()=>guardar(p,{estatus:'💬 Ya le escribí - esperando respuesta',escribio:p.escribio?'':'📤 Nosotros le escribimos'},'Marcado: ya le escribiste'),400);
+}
+
+let cfFn=null;
+function pregunta(t,txt,fn){document.getElementById('cT').textContent=t;document.getElementById('cP').textContent=txt;cfFn=fn;document.getElementById('conf').classList.add('si')}
+function cfResp(si){document.getElementById('conf').classList.remove('si');if(si&&cfFn)cfFn();cfFn=null}
+
+function confirmar(f){
+  const p=porFila(f);
+  pregunta('¿Confirmar pedido?',p.cliente+' · '+p.producto+' · '+mx(p.monto).replace(/<[^>]+>/g,''),()=>guardar(p,{estatus:'✅ Confirmado'},'✅ Confirmado y enviado al Drive'));
+}
+
+function guardar(p,cambios,msg){
+  const c=document.getElementById('c'+p.fila);if(c)c.classList.add('cargando');
+  google.script.run.withSuccessHandler(d=>{DATA=d.pedidos;document.getElementById("quien").textContent=d.quien||"";pintar();toast(msg||'Guardado ✔')})
+    .withFailureHandler(e=>{if(c)c.classList.remove('cargando');toast('⚠️ '+e.message)})
+    .segGuardar(K,p.fila,p.pedido,p.cliente,cambios);
+}
+
+function abrir(f){
+  const p=porFila(f);ABIERTO=p;SEL={estatus:p.estatus,escribio:p.escribio};
+  const w1=waUrl(p,true),w0=waUrl(p,false),w2=waUrl(p,false,2);
+  document.getElementById('hoja').innerHTML=
+    '<h3>'+esc(p.cliente)+'</h3><div class="sub">'+esc(p.tienda)+(p.pedido?' · #'+esc(p.pedido):'')+' · '+esc(p.producto)+' · '+mx(p.monto)+'</div>'+
+    '<div class="lbl">WhatsApp</div><div class="wa2">'+
+      (w1?'<a class="b wa" href="'+w1+'" target="_blank">💬 Con mensaje</a><a class="b wa" style="background:#128c7e" href="'+w0+'" target="_blank">Solo abrir chat</a>':'<div class="sub">Sin teléfono válido</div>')+'</div>'+
+      (w2?'<div class="wa2" style="margin-top:8px"><a class="b wa" style="background:#128c7e" href="'+w2+'" target="_blank">📞 Número secundario</a></div>':'')+
+    '<div class="lbl">Estatus</div><div class="ops" id="opsE">'+ESTATUS.map(s=>'<button class="op'+(SEL.estatus==s?' on':'')+'" onclick="selE(this)">'+esc(s)+'</button>').join('')+'</div>'+
+    '<div class="lbl">¿Quién escribió primero?</div><div class="ops" id="opsW">'+['📥 El cliente nos escribió','📤 Nosotros le escribimos'].map(s=>'<button class="op'+(SEL.escribio==s?' on':'')+'" onclick="selW(this)">'+esc(s)+'</button>').join('')+'</div>'+
+    '<div class="lbl">Agregar nota</div><textarea id="nota" placeholder="Ej. dice que le llamemos mañana a las 10"></textarea>'+
+    (p.notas?'<div class="lbl">Notas anteriores</div><div class="hist">'+esc(p.notas.split(' | ').join('\n'))+'</div>':'')+
+    '<button class="b guardar" onclick="guardarHoja()">Guardar</button><button class="b cerrar" onclick="cerrar()">Cerrar</button>';
+  document.getElementById('panel').classList.add('abierta');
+}
+function selE(b){SEL.estatus=b.textContent;[...document.querySelectorAll('#opsE .op')].forEach(x=>x.classList.toggle('on',x===b))}
+function selW(b){SEL.escribio=b.textContent;[...document.querySelectorAll('#opsW .op')].forEach(x=>x.classList.toggle('on',x===b))}
+function cerrar(){document.getElementById('panel').classList.remove('abierta');ABIERTO=null}
+function guardarHoja(){
+  const p=ABIERTO,c={},n=document.getElementById('nota').value.trim();
+  if(SEL.estatus&&SEL.estatus!==p.estatus)c.estatus=SEL.estatus;
+  if(SEL.escribio&&SEL.escribio!==p.escribio)c.escribio=SEL.escribio;
+  if(n)c.nota=n;
+  if(!Object.keys(c).length){cerrar();return}
+  cerrar();guardar(p,c,c.estatus==='✅ Confirmado'?'✅ Confirmado y enviado al Drive':'Guardado ✔');
+}
+
+cargar();
+setInterval(()=>{if(!ABIERTO&&!document.hidden)cargar()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!ABIERTO)cargar()});
+</script>
+</body>
+</html>
