@@ -72,7 +72,8 @@
   <div class="stats">
     <div class="st"><b id="sPend">–</b><span>Por confirmar</span></div>
     <div class="st"><b id="sHoy">–</b><span>Confirmados hoy</span></div>
-    <div class="st"><b id="sPct">–</b><span>% confirmación</span></div>
+    <div class="st"><b id="sPctS">–</b><span>% SuperSale</span></div>
+    <div class="st"><b id="sPctC">–</b><span>% CasaHome</span></div>
   </div>
   <div class="tabs" id="tabs"></div>
 </header>
@@ -163,7 +164,9 @@ function pintar(){
   const pend=DATA.filter(p=>PEND(p.estatus)).length, conf=DATA.filter(p=>CONF(p.estatus)).length;
   document.getElementById('sPend').textContent=pend;
   document.getElementById('sHoy').textContent=DATA.filter(p=>CONF(p.estatus)&&String(p.ultima).indexOf(hoy)===0).length;
-  document.getElementById('sPct').textContent=DATA.length?Math.round(conf*100/DATA.length)+'%':'–';
+  const pctDe=re=>{const L=DATA.filter(p=>re.test(p.tienda));return L.length?Math.round(L.filter(p=>CONF(p.estatus)).length*100/L.length)+'%':'–'};
+  document.getElementById('sPctS').textContent=pctDe(/Super/);
+  document.getElementById('sPctC').textContent=pctDe(/Casa/);
   const q=document.getElementById('q').value.trim().toLowerCase(), ti=document.getElementById('tienda').value;
   let L=DATA.filter(p=>(TAB=='todos'||(TAB=='pend'&&PEND(p.estatus))||(TAB=='conf'&&CONF(p.estatus))||(TAB=='canc'&&CANC(p.estatus)))
     &&(!ti||p.tienda.indexOf(ti)>=0)&&(!q||(p.cliente+' '+p.pedido+' '+p.tel+' '+p.tel2+' '+p.producto).toLowerCase().indexOf(q)>=0));
